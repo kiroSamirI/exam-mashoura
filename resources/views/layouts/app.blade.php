@@ -41,7 +41,14 @@
                     <img src="http://cd-mashoura.org/images/logo10.png" width="100px" height="50px"/>
 
                 </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
+                @auth('admin')
+                <form method="POST" action="{{ route('admin.logout') }}" class="d-flex align-items-center my-2" style="gap: .75rem;">
+                    @csrf
+                    <span>{{ auth('admin')->user()->username }}</span>
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">تسجيل الخروج</button>
+                </form>
+                @endauth
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="فتح أو إغلاق قائمة التنقل">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 

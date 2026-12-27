@@ -14,7 +14,7 @@ class ExamController extends Controller
      */
     public function index()
     {
-        $exams = Exam::all();
+        $exams = Exam::withCount("questions")->orderBy("id")->get();
         return view("exam.index" , [ "exams" => $exams]);
     }
 
@@ -39,13 +39,14 @@ class ExamController extends Controller
     public function show($id)
     {
 
+        $exam = Exam::with([
+            "questions",
+            "questions.answers",
+        ])->findOrFail($id);
+
         if(ExamUser::where(['user_id' => auth()->id() , "exam_id" => $id ])->first() ){
             return redirect()->back()->with("error" , "لقد قمت باداء الامتحان من قبل");
 }
-        $exam = Exam::where(["id" => $id])->with([
-            "questions",
-            "questions.answers",
-        ])->first();
         //if((!$exam || !$exam->active) && !auth()->user()->is_admin ){
          //   return redirect()->back()->with("error" , "الامتحان غير متاح الان");
             
